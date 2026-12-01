@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0B12" />
+  <meta name="description" content="Stegizm — projeler, deneyler ve araçlar. Haftalık takip, günlük takip & pano ve daha fazlası." />
+  <title>Stegizm · Projeler</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --bg:#0B0B12; --bg2:#12121C; --surface:#171724; --surface2:#1E1E2E;
+      --text:#F2F0FA; --muted:#A7A3BC; --border:#2B2B40;
+      --accent:#8B5CF6; --pink:#F472B6; --mint:#34D399; --amber:#FBBF24;
+      --radius:20px; --shadow:6px 6px 0 #06060B;
+      --font:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      --head:"Outfit",var(--font);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%}
+    body{
+      font-family:var(--font); color:var(--text); background:var(--bg);
+      line-height:1.6; -webkit-font-smoothing:antialiased;
+      background-image:
+        radial-gradient(900px 500px at 12% -8%, rgba(139,92,246,.22), transparent 60%),
+        radial-gradient(800px 500px at 95% 8%, rgba(244,114,182,.16), transparent 60%),
+        radial-gradient(700px 500px at 50% 120%, rgba(52,211,153,.12), transparent 60%);
+      background-attachment:fixed;
+    }
+    a{color:inherit}
+    .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+    /* Top */
+    .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px 0}
+    .brand{display:flex;align-items:center;gap:12px;font-family:var(--head);font-weight:800;letter-spacing:-.02em}
+    .brand__mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--accent),var(--pink));color:#fff;font-size:22px;font-weight:800;
+      box-shadow:3px 3px 0 #06060B}
+    .brand small{display:block;font-family:var(--font);font-weight:500;color:var(--muted);font-size:12px;letter-spacing:.02em}
+    .gh-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--muted);
+      border:1px solid var(--border);padding:9px 14px;border-radius:999px;font-size:13px;font-weight:600;transition:.15s}
+    .gh-link:hover{color:var(--text);border-color:var(--accent);background:rgba(139,92,246,.1)}
+
+    /* Hero */
+    .hero{padding:38px 0 26px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.08em;
+      text-transform:uppercase;color:var(--mint);border:1px solid rgba(52,211,153,.35);
+      background:rgba(52,211,153,.08);padding:6px 12px;border-radius:999px}
+    h1{font-family:var(--head);font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.05;letter-spacing:-.03em;margin:16px 0 10px}
+    h1 .grad{background:linear-gradient(92deg,var(--accent),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{max-width:620px;color:var(--muted);font-size:1.02rem}
+    .lead b{color:var(--text);font-weight:600}
+
+    /* Section title */
+    .sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:34px 0 14px}
+    .sec-title h2{font-family:var(--head);font-size:1.25rem;letter-spacing:-.02em;margin:0}
+    .sec-title span{color:var(--muted);font-size:.82rem}
+
+    /* Cards */
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .card{display:flex;flex-direction:column;gap:12px;text-decoration:none;position:relative;
+      background:linear-gradient(180deg,var(--surface),var(--bg2));
+      border:2px solid var(--border);border-radius:var(--radius);padding:20px;
+      box-shadow:var(--shadow);transition:transform .15s ease,border-color .15s,box-shadow .15s}
+    .card:hover{transform:translate(-2px,-2px);border-color:var(--accent);box-shadow:8px 8px 0 #06060B}
+    .card__top{display:flex;align-items:center;gap:12px}
+    .card__icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:24px;flex:0 0 auto;
+      border:1px solid var(--border);background:var(--surface2)}
+    .card__icon--violet{background:linear-gradient(135deg,rgba(139,92,246,.25),rgba(244,114,182,.15))}
+    .card__icon--mint{background:linear-gradient(135deg,rgba(52,211,153,.22),rgba(139,92,246,.15))}
+    .card__icon--amber{background:linear-gradient(135deg,rgba(251,191,36,.22),rgba(244,114,182,.15))}
+    .card h3{font-family:var(--head);font-size:1.18rem;margin:0;letter-spacing:-.01em}
+    .card p{margin:0;color:var(--muted);font-size:.92rem}
+    .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
+    .tag{font-size:11.5px;font-weight:700;color:var(--muted);background:var(--surface2);
+      border:1px solid var(--border);border-radius:999px;padding:4px 10px}
+    .card__go{position:absolute;top:18px;right:18px;color:var(--accent);font-weight:800;font-size:18px;opacity:.7;transition:.15s}
+    .card:hover .card__go{opacity:1;transform:translate(2px,-2px)}
+
+    /* Small grid */
+    .grid--3{grid-template-columns:repeat(3,1fr)}
+    .mini{padding:16px}
+    .mini .card__icon{width:44px;height:44px;font-size:20px;border-radius:12px}
+    .mini h3{font-size:1rem}
+
+    .note{margin:34px 0 10px;padding:16px 18px;border-radius:16px;border:1px dashed var(--border);
+      color:var(--muted);font-size:.86rem;background:rgba(255,255,255,.02)}
+    .note b{color:var(--text)}
+
+    footer{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+      padding:28px 0 46px;color:var(--muted);font-size:.82rem;border-top:1px solid var(--border);margin-top:26px}
+    footer a{text-decoration:none;color:var(--accent)}
+    footer a:hover{text-decoration:underline}
+
+    @media (max-width:760px){
+      .grid,.grid--3{grid-template-columns:1fr}
+      .hero{padding-top:22px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">S</span>
+        <span>Stegizm<small>projeler &amp; deneyler</small></span>
+      </div>
+      <a class="gh-link" href="https://github.com/Stegizm" target="_blank" rel="noopener">GitHub ↗</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <span class="eyebrow">● Yayında olan projeler</span>
+        <h1>Çalışmayı bir <span class="grad">sisteme</span> dönüştüren araçlar.</h1>
+        <p class="lead">
+          Haftalık program, soru takibi, deneme analizi ve günlük takip.
+          Hepsi <b>tarayıcında</b> çalışır; verilerin cihazında kalır.
+        </p>
+      </section>
+
+      <div class="sec-title">
+        <h2>Uygulamalar</h2>
+        <span>2 uygulama</span>
+      </div>
+
+      <div class="grid">
+        <a class="card" href="/weekly-tracker-app/">
+          <span class="card__go" aria-hidden="true">↗</span>
+          <div class="card__top">
+            <span class="card__icon card__icon--violet" aria-hidden="true">📊</span>
+            <h3>YKS Haftalık Takip</h3>
+          </div>
+          <p>Haftalık program, blok takibi, soru &amp; net kaydı, deneme analizi, konu matrisi ve rütbe. Maarif 2026 konuları dahil.</p>
+          <div class="tags">
+            <span class="tag">Program</span>
+            <span class="tag">Soru &amp; Net</span>
+            <span class="tag">Deneme</span>
+            <span class="tag">Maarif</span>
+          </div>
+        </a>
+
+        <a class="card" href="/weekly-tracker-app/pano/">
+          <span class="card__go" aria-hidden="true">↗</span>
+          <div class="card__top">
+            <span class="card__icon card__icon--mint" aria-hidden="true">🗒️</span>
+            <h3>Günlük Takip &amp; Pano</h3>
+          </div>
+          <p>Günlük görev, alışkanlık ve not takibi; mantar panoda kartlar, ip bağlama, takvim, tema ve yedekleme.</p>
+          <div class="tags">
+            <span class="tag">Görev</span>
+            <span class="tag">Alışkanlık</span>
+            <span class="tag">Pano</span>
+            <span class="tag">Takvim</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sec-title">
+        <h2>Diğer çalışmalar</h2>
+        <span>canlı / deneysel</span>
+      </div>
+
+      <div class="grid grid--3">
+        <a class="card mini" href="https://holy-hub-one.vercel.app" target="_blank" rel="noopener">
+          <div class="card__top">
+            <span class="card__icon card__icon--amber" aria-hidden="true">✨</span>
+            <h3>HolyHub</h3>
+          </div>
+          <p>Topluluk odaklı bir web projesi.</p>
+        </a>
+        <a class="card mini" href="https://gog3d.vercel.app" target="_blank" rel="noopener">
+          <div class="card__top">
+            <span class="card__icon card__icon--violet" aria-hidden="true">🧊</span>
+            <h3>G-GeT-rman3D</h3>
+          </div>
+          <p>3D deney alanı.</p>
+        </a>
+        <a class="card mini" href="https://github.com/Stegizm?tab=repositories" target="_blank" rel="noopener">
+          <div class="card__top">
+            <span class="card__icon" aria-hidden="true">⌨️</span>
+            <h3>Tüm projeler</h3>
+          </div>
+          <p>SwiftX, ByteQuest, SetupMate ve daha fazlası GitHub'da.</p>
+        </a>
+      </div>
+
+      <p class="note">
+        <b>Verileriniz cihazınızda:</b> Uygulamalar backend kullanmaz; kayıtlar tarayıcının
+        <code>localStorage</code> alanında tutulur. Yedek için uygulama içinden JSON dışa/içe aktarma kullanılabilir.
+      </p>
+    </main>
+
+    <footer>
+      <span>© <span id="y"></span> Stegizm · Obsidion Studios</span>
+      <span><a href="https://github.com/Stegizm" target="_blank" rel="noopener">github.com/Stegizm</a></span>
+    </footer>
+  </div>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
